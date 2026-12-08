@@ -234,4 +234,55 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
   public Iterator<CacheObject<K, V>> cacheObjIterator() {
     return new CacheObjIterator<>(this.cacheMap.values().iterator());
   }
+
+  /**
+   * 缓存条目清理任务
+   */
+  private java.util.concurrent.ScheduledExecutorService scheduledExecutorService;
+
+  /**
+   * 启动主动清理任务
+   *
+   * @param delay  延迟
+   * @param period 周期
+   */
+  public void startPrune(long delay, long period) {
+    if (scheduledExecutorService == null) {
+      scheduledExecutorService = java.util.concurrent.Executors.newSingleThreadScheduledExecutor(r -> {
+        Thread t = new Thread(r, "CachePruneThread");
+        t.setDaemon(true);
+        return t;
+      });
+    }
+    scheduledExecutorService.scheduleAtFixedRate(this::prune, delay, period, java.util.concurrent.TimeUnit.MILLISECONDS);
+  }
+
+  /**
+   * 停止主动清理任务
+   */
+  public void stopPrune() {
+    if (scheduledExecutorService != null) {
+      scheduledExecutorService.shutdown();
+      scheduledExecutorService = null;
+    }
+  }
+
+  /**
+   * 清理过期条目
+   *
+   * @return 清理的数量
+   */
+  public int prune() {
+    int count = 0;
+    Iterator<CacheObject<K, V>> it = cacheMap.values().iterator();
+    while (it.hasNext()) {
+      CacheObject<K, V> co = it.next();
+      if (co.isExpired()) {
+        it.remove();
+        onRemove(co.getKey(), co.getValue());
+        count++;
+      }
+    }
+    return count;
+  }
 }

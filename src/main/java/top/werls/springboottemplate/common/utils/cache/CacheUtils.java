@@ -2,6 +2,7 @@ package top.werls.springboottemplate.common.utils.cache;
 
 
 
+import top.werls.springboottemplate.common.utils.cache.impl.LRUCache;
 import top.werls.springboottemplate.common.utils.cache.impl.SimpleCache;
 
 import java.util.Map;
@@ -32,6 +33,14 @@ public class CacheUtils {
 
     public static <K, V> SimpleCache<K, V> simple(int capacity) {
         return new SimpleCache<>(capacity);
+    }
+
+    public static <K, V> LRUCache<K, V> lru(int capacity, long timeout) {
+        return new LRUCache<>(capacity, timeout);
+    }
+
+    public static <K, V> LRUCache<K, V> lru(int capacity) {
+        return new LRUCache<>(capacity);
     }
 
 }

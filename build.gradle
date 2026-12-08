@@ -1,8 +1,8 @@
 plugins {
-    id 'org.springframework.boot' version '4.0.4'
+    id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.1.7'
-    id 'org.graalvm.buildtools.native' version '0.11.3'
-    id 'com.google.cloud.tools.jib' version '3.5.1'
+    id 'org.graalvm.buildtools.native' version '1.1.20'
+    id 'com.google.cloud.tools.jib' version '3.5.5'
     id 'java'
 }
 
@@ -28,8 +28,8 @@ repositories {
 jib{
     // Google jib plugin for building Docker images
     from {
-//        image = 'amazoncorretto:21'
-        image = 'gcr.io/distroless/java21-debian12'
+//        image = 'amazoncorretto:25'
+        image = 'gcr.io/distroless/java25-debian13'
         platforms {
             platform {
                 architecture = 'amd64'
@@ -72,14 +72,14 @@ jib{
 dependencies {
 
     def jwtVersion = '0.13.0'
-    def gsonVersion = '2.13.2'
-    def lang3Version = '3.20.0'
-    def springdocVersion = '3.1.1'
+    def gsonVersion = '2.15.0'
+    def lang3Version = '3.22.0'
+    def springdocVersion = '3.2.1'
 
     // Caffeine cache https://github.com/ben-manes/caffeine
-    implementation("com.github.ben-manes.caffeine:caffeine:3.2.3")
+    implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
     // guava https://github.com/google/guava
-    implementation("com.google.guava:guava:33.5.0-jre")
+    implementation("com.google.guava:guava:33.8.0-jre")
 
     implementation "com.google.code.gson:gson:${gsonVersion}"
     implementation "org.apache.commons:commons-lang3:${lang3Version}"
