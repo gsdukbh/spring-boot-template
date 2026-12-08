@@ -1,19 +1,14 @@
 package top.werls.springboottemplate.config;
 
 /**
+ * 文件存储后端类型
+ *
  * @author Jiawei Lee
- * @version TODO
  * @date created 2022/7/20
- * @since on
  */
 public enum StorageType {
-    /**
-     * 本地目录
-     */
-    LOCAL,
-    /**
-     * minio 服务器实现
-     */
-    MINION,
-
+  /** 本地文件系统存储（支持分片、原子写入与海量文件管理） */
+  LOCAL,
+  /** MinIO / S3 兼容对象存储（预留扩展） */
+  MINIO
 }

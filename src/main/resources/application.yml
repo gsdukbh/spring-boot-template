@@ -34,3 +34,15 @@ env:
     tokenPrefix: 'Bearer'
     privateKey: classpath:private.pem
     publicKey: classpath:public.pem
+  fileConfig:
+    type: LOCAL
+    path: ./upload
+    defaultBucket: default
+    pathStrategy: cas
+    computeHash: true
+    maxFileSize: 100MB
+    pruneEmptyDirsOnDelete: true
+    cache:
+      enabled: true
+      maximumSize: 100000
+      expireAfterWrite: 10m
